@@ -1,37 +1,38 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-
 public class Door : MonoBehaviour
 {
-    public Transform target;     // 이동할 목적지 위치
-    public GameObject prompt;   // 문 앞에 뜨는 말풍선 UI
-
+    public Transform target;
+    public GameObject prompt;
+    public DialogueBox dialogueBox;
+    public int needKeys = 0;
+    public Talk lockedTalk;
     private Transform player;
-
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
             player = other.transform;
             prompt.SetActive(true);
+            dialogueBox.nearDoor = this;
         }
     }
-
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            player = null;
             prompt.SetActive(false);
+            dialogueBox.nearDoor = null;
         }
     }
-
-    void Update()
+    public void Use()
     {
-        // 플레이어가 범위 안에 있고 E 키를 눌렀을 때 순간이동
-        if (player != null && Keyboard.current.eKey.wasPressedThisFrame)
+        Inventory inventory = player.GetComponent<Inventory>();
+        if (inventory.keys >= needKeys)
         {
             player.position = target.position;
         }
+        else { lockedTalk.Say(); }
     }
 }
+
+
