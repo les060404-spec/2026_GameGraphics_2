@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.UI;
+
 public class DialogueBox : MonoBehaviour
 {
     public GameObject panel;
@@ -11,11 +13,14 @@ public class DialogueBox : MonoBehaviour
     public TMP_Text choiceText2;
     public bool isOpen = false;
     public Talk nearTalk;
-     public Door nearDoor; 
+    public Door nearDoor;
+    public Image portraitImage;
 
     private Talk current;
     private int index = 0;
-    private bool choosing = false; void Update()
+    private bool choosing = false;
+
+    void Update()
     {
         Keyboard kb = Keyboard.current;
         if (choosing)
@@ -28,9 +33,9 @@ public class DialogueBox : MonoBehaviour
             if (isOpen) { Next(); }
             else if (nearTalk != null) { Open(nearTalk); }
             else if (nearDoor != null) { nearDoor.Use(); }
-
         }
     }
+
     public void Open(Talk talk)
     {
         current = talk;
@@ -39,26 +44,46 @@ public class DialogueBox : MonoBehaviour
         panel.SetActive(true);
         ShowLine();
     }
+
     void ShowLine()
     {
         nameText.text = current.lines[index].speaker;
         bodyText.text = current.lines[index].text;
+
+        Sprite face = current.lines[index].portrait;
+        portraitImage.sprite = face;
+        portraitImage.gameObject.SetActive(face != null);
+
         bool last = index == current.lines.Length - 1;
         if (last && current.choice1 != "") { ShowChoices(); }
     }
+
     void Next()
     {
         index += 1;
         if (index < current.lines.Length) { ShowLine(); }
         else { Close(); }
     }
+
     void ShowChoices()
     {
         choosing = true;
         choiceText1.text = "1. " + current.choice1;
-        choiceText2.text = "2. " + current.choice2;
+
+        if (string.IsNullOrWhiteSpace(current.choice2))
+        {
+            choiceText2.text = "";
+            choiceText2.gameObject.SetActive(false);
+        }
+        else
+        {
+            choiceText2.gameObject.SetActive(true);
+            choiceText2.text = "2. " + current.choice2;
+        }
+
         choicePanel.SetActive(true);
     }
+
     void Choose(int number)
     {
         Talk chosen = current;
@@ -66,6 +91,7 @@ public class DialogueBox : MonoBehaviour
         if (number == 1) { chosen.onChoice1.Invoke(); }
         else { chosen.onChoice2.Invoke(); }
     }
+
     void Close()
     {
         choosing = false;
@@ -74,7 +100,3 @@ public class DialogueBox : MonoBehaviour
         choicePanel.SetActive(false);
     }
 }
-
-
-
-

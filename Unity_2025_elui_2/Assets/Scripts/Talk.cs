@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+
 public class Talk : MonoBehaviour
 {
     public DialogueLine[] lines;
@@ -9,25 +10,52 @@ public class Talk : MonoBehaviour
     public UnityEvent onChoice2;
     public GameObject prompt;
     public DialogueBox dialogueBox;
+
+    public bool HasChoice1()
+    {
+        return !string.IsNullOrWhiteSpace(choice1);
+    }
+
+    public bool HasChoice2()
+    {
+        return !string.IsNullOrWhiteSpace(choice2);
+    }
+
     public void Say()
     {
-        dialogueBox.Open(this);
+        if (dialogueBox != null)
+        {
+            dialogueBox.Open(this);
+        }
     }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            prompt.SetActive(true);
-            dialogueBox.nearTalk = this;
+            if (prompt != null)
+            {
+                prompt.SetActive(true);
+            }
+            if (dialogueBox != null)
+            {
+                dialogueBox.nearTalk = this;
+            }
         }
     }
+
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            prompt.SetActive(false);
-            dialogueBox.nearTalk = null;
+            if (prompt != null)
+            {
+                prompt.SetActive(false);
+            }
+            if (dialogueBox != null && dialogueBox.nearTalk == this)
+            {
+                dialogueBox.nearTalk = null;
+            }
         }
     }
 }
-
