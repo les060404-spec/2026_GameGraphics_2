@@ -20,7 +20,7 @@ public class Talk : MonoBehaviour
     {
         return !string.IsNullOrWhiteSpace(choice2);
     }
-
+    public bool giveStoneOnEnd = false; 
     public void Say()
     {
         if (dialogueBox != null)

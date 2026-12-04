@@ -105,6 +105,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -1450,6 +1463,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: "\uBC30\uACBD2 1_61"
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 109
+        width: 99
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d28ef0b85c34fce40aa6a69000e83a29
+      internalID: 426825996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1524,6 +1559,7 @@ TextureImporter:
       "\uBC30\uACBD2 1_59": -1587614387
       "\uBC30\uACBD2 1_6": -1112940276
       "\uBC30\uACBD2 1_60": -319478325
+      "\uBC30\uACBD2 1_61": 426825996
       "\uBC30\uACBD2 1_7": 1923696875
       "\uBC30\uACBD2 1_8": 556421107
       "\uBC30\uACBD2 1_9": -736519775
