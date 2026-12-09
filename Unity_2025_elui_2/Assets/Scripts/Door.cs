@@ -5,7 +5,6 @@ public class Door : MonoBehaviour
     public Transform target;
     public GameObject prompt;
     public DialogueBox dialogueBox;
-    public int needKeys = 0;
     public bool requireLeaf = false;
     public bool requireStone = false;
     public Talk lockedTalk;
@@ -47,13 +46,13 @@ public class Door : MonoBehaviour
         if (player == null) { return; }
 
         Inventory inventory = player.GetComponent<Inventory>();
-        if (inventory == null) { return; }
+        bool hasLeaf = inventory != null && inventory.hasLeaf;
+        bool hasStone = inventory != null && inventory.hasStone;
 
-        bool hasEnoughKeys = inventory.keys >= needKeys;
-        bool hasRequiredLeaf = !requireLeaf || inventory.hasLeaf;
-        bool hasRequiredStone = !requireStone || inventory.hasStone;
+        bool hasRequiredLeaf = !requireLeaf || hasLeaf;
+        bool hasRequiredStone = !requireStone || hasStone;
 
-        if (hasEnoughKeys && hasRequiredLeaf && hasRequiredStone)
+        if (hasRequiredLeaf && hasRequiredStone)
         {
             if (target != null)
             {
