@@ -10,6 +10,7 @@ public class Talk : MonoBehaviour
     public UnityEvent onChoice2;
     public GameObject prompt;
     public DialogueBox dialogueBox;
+    public UnityEvent onDialogueEnd;
 
     public bool HasChoice1()
     {

@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Scene 3.unity
     guid: 2eaed05c3065b5141b8a4106ba8e98e3
   - enabled: 1
+    path: Assets/Scenes/Scene 4.unity
+    guid: c179b764aa51bed469210dd7746fed49
+  - enabled: 1
     path: Assets/Scenes/Emding.unity
     guid: 14492b3140030d746992cd161377a245
   m_configObjects:
