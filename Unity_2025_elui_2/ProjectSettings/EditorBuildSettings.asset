@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Scene 4.unity
     guid: c179b764aa51bed469210dd7746fed49
   - enabled: 1
-    path: Assets/Scenes/Emding.unity
+    path: Assets/Scenes/Ending.unity
     guid: 14492b3140030d746992cd161377a245
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

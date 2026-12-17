@@ -25,28 +25,53 @@ public class TopDownPlayer : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
     }
 
+    private bool IsInputLocked()
+    {
+        bool isDialogueOpen = dialogueBox != null && dialogueBox.isOpen;
+        bool isIllustratedDialogueOpen = IllustratedDialogueBox.IsPlaying;
+        bool isMiniGameActive = AltarSocketMiniGame.IsPlaying
+                             || AltarSocketMiniGame.IsBlockingInteraction
+                             || SpaceMashMiniGame.IsPlaying
+                             || TimingBarMiniGame.IsAnyPlaying;
+
+        return isDialogueOpen || isIllustratedDialogueOpen || isMiniGameActive;
+    }
+
     void OnMove(InputValue value)
     {
-        if (!dialogueBox.isOpen)
+        if (!IsInputLocked())
         {
             moveInput = value.Get<Vector2>();
             if (moveInput != Vector2.zero) { facingDir = moveInput; }
+        }
+        else
+        {
+            moveInput = Vector2.zero;
         }
     }
 
     void Update()
     {
-        // 대화창이 열려 있으면 입력값을 0으로 만들어 멈추게 함
-        if (dialogueBox.isOpen) { moveInput = Vector2.zero; }
-
-        rb.linearVelocity = moveInput * moveSpeed;
+        // 대화창(일반/일러스트) 또는 미니게임/부족 안내 차단 중이면 입력값을 0으로 만들고 즉시 정지
+        if (IsInputLocked())
+        {
+            moveInput = Vector2.zero;
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+            }
+        }
+        else if (rb != null)
+        {
+            rb.linearVelocity = moveInput * moveSpeed;
+        }
 
         if (facingDir.y > 0) { currentSprites = upSprites; }
         else if (facingDir.y < 0) { currentSprites = downSprites; }
         else if (facingDir.x < 0) { currentSprites = leftSprites; }
         else { currentSprites = rightSprites; }
 
-        if (moveInput != Vector2.zero)
+        if (moveInput != Vector2.zero && currentSprites != null && currentSprites.Length > 0)
         {
             frameTimer -= Time.deltaTime;
             if (frameTimer <= 0f)
@@ -56,8 +81,14 @@ public class TopDownPlayer : MonoBehaviour
                 if (frameIndex >= currentSprites.Length) { frameIndex = 0; }
             }
         }
-        else { frameIndex = 0; }
+        else
+        {
+            frameIndex = 0;
+        }
 
-        sr.sprite = currentSprites[frameIndex];
+        if (sr != null && currentSprites != null && currentSprites.Length > 0)
+        {
+            sr.sprite = currentSprites[frameIndex];
+        }
     }
 }

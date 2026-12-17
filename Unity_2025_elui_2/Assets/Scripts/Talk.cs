@@ -12,6 +12,10 @@ public class Talk : MonoBehaviour
     public DialogueBox dialogueBox;
     public UnityEvent onDialogueEnd;
 
+    [Header("고대의 문 퍼즐 충돌 방지 (선택)")]
+    [Tooltip("고대의 문 퍼즐 패널 오브젝트를 연결하면 퍼즐이 켜진 동안 대화를 막음")]
+    public GameObject ancientDoorPuzzlePanel;
+
     public bool HasChoice1()
     {
         return !string.IsNullOrWhiteSpace(choice1);
@@ -21,9 +25,35 @@ public class Talk : MonoBehaviour
     {
         return !string.IsNullOrWhiteSpace(choice2);
     }
-    public bool giveStoneOnEnd = false; 
+
+    public bool giveStoneOnEnd = false;
+
+    private bool IsBlocked()
+    {
+        if (TimingBarMiniGame.IsAnyPlaying || AltarSocketMiniGame.IsPlaying || AltarSocketMiniGame.IsBlockingInteraction)
+        {
+            return true;
+        }
+
+        if (ancientDoorPuzzlePanel != null && ancientDoorPuzzlePanel.activeInHierarchy)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     public void Say()
     {
+        if (IsBlocked())
+        {
+            if (dialogueBox != null && dialogueBox.nearTalk == this)
+            {
+                dialogueBox.nearTalk = null;
+            }
+            return;
+        }
+
         if (dialogueBox != null)
         {
             dialogueBox.Open(this);
@@ -34,13 +64,15 @@ public class Talk : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            bool blocked = IsBlocked();
+
             if (prompt != null)
             {
-                prompt.SetActive(true);
+                prompt.SetActive(!blocked);
             }
             if (dialogueBox != null)
             {
-                dialogueBox.nearTalk = this;
+                dialogueBox.nearTalk = blocked ? null : this;
             }
         }
     }
